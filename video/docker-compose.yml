@@ -1,0 +1,42 @@
+# Sobe o servidor de vídeo inteiro. Passo a passo em video/LEIA-ME.md.
+services:
+  mediamtx:
+    image: bluenviron/mediamtx:1.23.0
+    restart: always
+    environment:
+      MTX_AUTHHTTPADDRESS: ${SITE_URL}/api/video/autorizar
+      TZ: America/Sao_Paulo
+    volumes:
+      - ./mediamtx.yml:/mediamtx.yml:ro
+      - ${PASTA_GRAVACOES}:/gravacoes
+    ports:
+      - "1935:1935" # câmeras que enviam (RTMP)
+
+  porteiro:
+    image: node:22-alpine
+    restart: always
+    command: node /porteiro.mjs
+    environment:
+      SITE_URL: ${SITE_URL}
+      VIDEO_SEGREDO: ${VIDEO_SEGREDO}
+      TEMPORARIOS_GB: ${TEMPORARIOS_GB:-20}
+    volumes:
+      - ./porteiro.mjs:/porteiro.mjs:ro
+      - ${PASTA_GRAVACOES}:/gravacoes:ro
+      - temporarios:/temporarios
+
+  caddy:
+    image: caddy:2-alpine
+    restart: always
+    environment:
+      VIDEO_DOMINIO: ${VIDEO_DOMINIO}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+    ports:
+      - "80:80"
+      - "443:443"
+
+volumes:
+  temporarios:
+  caddy:

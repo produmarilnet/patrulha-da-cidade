@@ -1,0 +1,39 @@
+# Servidor de vídeo do Patrulha da Cidade (MediaMTX 1.23).
+# As câmeras NÃO são cadastradas aqui: o site manda pela API a cada minuto.
+logLevel: info
+
+# Toda permissão (câmera enviar, cliente assistir, site configurar) é
+# perguntada ao site. O endereço vem de MTX_AUTHHTTPADDRESS (docker-compose).
+authMethod: http
+authHTTPAddress: http://127.0.0.1/api/video/autorizar
+
+api: true
+apiAddress: :9997
+playback: true
+playbackAddress: :9996
+
+# A câmera em outra internet envia por aqui.
+rtmp: true
+rtmpAddress: :1935
+
+# O navegador assiste por aqui (atrás do Caddy, que põe o cadeado).
+hls: true
+hlsAddress: :8888
+hlsVariant: fmp4
+hlsSegmentDuration: 2s
+hlsSegmentCount: 6
+
+rtsp: false
+webrtc: false
+srt: false
+moq: false
+
+pathDefaults:
+  recordPath: /gravacoes/%path/%Y-%m-%d_%H-%M-%S-%f
+  recordFormat: fmp4
+  recordPartDuration: 1s
+  recordSegmentDuration: 10m
+  recordDeleteAfter: 168h
+
+# Vazio de propósito: nome que o site não mandou é recusado.
+paths: {}

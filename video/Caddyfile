@@ -1,0 +1,14 @@
+{$VIDEO_DOMINIO} {
+	handle_path /aovivo/* {
+		reverse_proxy mediamtx:8888
+	}
+	handle_path /gravacao/* {
+		reverse_proxy porteiro:9990
+	}
+	handle_path /controle/* {
+		reverse_proxy mediamtx:9997
+	}
+	handle {
+		respond 404
+	}
+}
