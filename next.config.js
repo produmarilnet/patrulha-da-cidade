@@ -9,6 +9,9 @@ process.env.VERSAO_DO_APP ||= String(Date.now());
 const nextConfig = {
   // Imagem do Docker enxuta: só o que o site usa para rodar (ver Dockerfile).
   output: "standalone",
+  // O site não usa o otimizador de imagens do Next, e ele tem falha de segurança
+  // conhecida. Desligado, o endereço /_next/image responde 404.
+  images: { unoptimized: true },
   env: {
     // A tela compara o carimbo dela com o do servidor (/api/versao) para avisar
     // que saiu versão nova. É gerado no próprio build, então não sofre do
